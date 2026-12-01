@@ -55,12 +55,30 @@ export default function ResinPage() {
   })
   const [errors, setErrors] = useState<Record<string, boolean>>({})
 
-  function handleSubmit() {
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState(false)
+
+  async function handleSubmit() {
     const required = ['name', 'email', 'phone', 'resinType']
     const newErrors: Record<string, boolean> = {}
     required.forEach(k => { if (!form[k as keyof typeof form].trim()) newErrors[k] = true })
     setErrors(newErrors)
-    if (Object.keys(newErrors).length === 0) setSubmitted(true)
+    if (Object.keys(newErrors).length > 0) return
+    setSending(true)
+    setSendError(false)
+    try {
+      const res = await fetch('https://formspree.io/f/mojbngpd', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ _subject: 'Quote request — Industrial Resin', product: 'Industrial Resin', ...form }),
+      })
+      if (res.ok) setSubmitted(true)
+      else setSendError(true)
+    } catch {
+      setSendError(true)
+    } finally {
+      setSending(false)
+    }
   }
 
   function reset() {
@@ -249,7 +267,8 @@ export default function ResinPage() {
                     <textarea className={`${styles.input} ${styles.textarea}`} value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} placeholder="Tell us what you're using the resin for — this helps us recommend the right grade and formulation for your needs..." />
                   </div>
                 </div>
-                <button onClick={handleSubmit} className={styles.submit}>Request Quote →</button>
+                <button onClick={handleSubmit} className={styles.submit} disabled={sending}>{sending ? 'Sending…' : 'Request Quote →'}</button>
+                {sendError && <p style={{ color: '#c0392b', fontSize: 13, marginTop: 12, textAlign: 'center' }}>Sorry, your request could not be sent. Please try again or email info@polyfixglobal.com.</p>}
                 <p className={styles.formNote}>We respond within 24 hours on business days.</p>
               </>
             ) : (

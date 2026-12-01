@@ -14,12 +14,30 @@ export default function MachineryPage() {
   })
   const [errors, setErrors] = useState<Record<string, boolean>>({})
 
-  function handleSubmit() {
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState(false)
+
+  async function handleSubmit() {
     const required = ['name', 'email', 'phone', 'description']
     const newErrors: Record<string, boolean> = {}
     required.forEach(k => { if (!form[k as keyof typeof form].trim()) newErrors[k] = true })
     setErrors(newErrors)
-    if (Object.keys(newErrors).length === 0) setSubmitted(true)
+    if (Object.keys(newErrors).length > 0) return
+    setSending(true)
+    setSendError(false)
+    try {
+      const res = await fetch('https://formspree.io/f/mojbngpd', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ _subject: 'Quote request — Industrial Machinery', product: 'Industrial Machinery', ...form }),
+      })
+      if (res.ok) setSubmitted(true)
+      else setSendError(true)
+    } catch {
+      setSendError(true)
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -239,7 +257,8 @@ export default function MachineryPage() {
                     />
                   </div>
                 </div>
-                <button onClick={handleSubmit} className={styles.submit}>Submit Request →</button>
+                <button onClick={handleSubmit} className={styles.submit} disabled={sending}>{sending ? 'Sending…' : 'Submit Request →'}</button>
+                {sendError && <p style={{ color: '#c0392b', fontSize: 13, marginTop: 12, textAlign: 'center' }}>Sorry, your request could not be sent. Please try again or email info@polyfixglobal.com.</p>}
                 <p className={styles.formNote}>Our engineering team will respond within 24 hours.</p>
               </>
             ) : (
