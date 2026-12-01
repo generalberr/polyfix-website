@@ -43,8 +43,7 @@ export default function ArHome() {
 
       {/* HERO */}
       <section className={styles.hero}>
-        <div className={styles.heroBg} />
-        <div className={styles.heroGradient} />
+        <div className={styles.heroText}>
         <div className={styles.heroTag}>المنتج الرائد من بولي فيكس</div>
         <h1 className={styles.heroH1}>
           معجون البوليستر<br /><span>متعدد الاستخدامات.</span>
@@ -60,6 +59,10 @@ export default function ArHome() {
         <div className={styles.heroCtas}>
           <Link href="/ar/putty" className={styles.btnPrimary}>تعرّف على المعجون</Link>
           <Link href="/ar/contact" className={styles.btnOutline}>اطلب الآن / عرض سعر</Link>
+        </div>
+        </div>
+        <div className={styles.heroMedia}>
+          <img src="/putty-hero.png" alt="معجون البوليستر من بولي فيكس" />
         </div>
       </section>
 

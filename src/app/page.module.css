@@ -279,3 +279,28 @@
 
 .heroSpecs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; position: relative; z-index: 2; }
 .heroSpec { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #FFFFFF; border: 1px solid rgba(200,150,62,0.6); background: rgba(200,150,62,0.12); padding: 7px 12px; }
+
+/* HERO — split layout (text + product image) */
+.hero {
+  min-height: auto;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 56px;
+  padding: 136px 48px 72px;
+  background: #121212;
+}
+.heroText { position: relative; z-index: 2; }
+.heroH1 { font-size: clamp(52px, 6vw, 104px); }
+.heroMedia { position: relative; z-index: 2; }
+.heroMedia img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  border: 1px solid rgba(200,150,62,0.45);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 36px; padding: 104px 24px 56px; }
+}
