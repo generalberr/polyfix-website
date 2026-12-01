@@ -4,7 +4,7 @@
 
 /* HERO */
 .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 48px 80px; position: relative; overflow: hidden; direction: rtl; }
-.heroBg { position: absolute; inset: 0; background: url('/hero.jpg') center/cover no-repeat; filter: brightness(0.45) saturate(0.7); z-index: 0; }
+.heroBg { position: absolute; inset: 0; background: url('/putty-hero.png') center/cover no-repeat; filter: brightness(0.6) saturate(0.85); z-index: 0; }
 .heroGradient { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,1) 0%, rgba(8,8,8,0.4) 50%, rgba(8,8,8,0.1) 100%); z-index: 1; }
 .heroTag { font-family: 'Tajawal', sans-serif; font-size: 12px; letter-spacing: 1px; color: var(--accent); margin-bottom: 24px; position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; flex-direction: row-reverse; justify-content: flex-end; }
 .heroTag::after { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
@@ -42,7 +42,7 @@
 .capabilities { padding: 100px 48px; background: var(--white); direction: rtl; }
 .capabilities h2 { font-family: 'Tajawal', sans-serif; font-size: clamp(38px, 5vw, 64px); font-weight: 800; text-align: right; }
 .capSub { color: var(--muted); font-family: 'Tajawal', sans-serif; font-size: 15px; margin-top: 12px; max-width: 480px; text-align: right; }
-.capGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); margin-top: 56px; border: 1px solid var(--border); }
+.capGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); margin-top: 56px; border: 1px solid var(--border); }
 .capCard { background: var(--white); overflow: hidden; display: block; text-decoration: none; color: inherit; }
 .capImg { width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block; filter: brightness(0.6) saturate(0.5); transition: filter 0.4s, transform 0.5s; }
 .capCard:hover .capImg { filter: brightness(0.4) saturate(0.3); transform: scale(1.04); }
@@ -92,7 +92,6 @@
 
 /* RESPONSIVE */
 @media (max-width: 1024px) {
-  .capGrid { grid-template-columns: repeat(2, 1fr); }
   .featGrid { grid-template-columns: repeat(2, 1fr); }
   .testGrid { grid-template-columns: 1fr; }
 }
@@ -106,3 +105,6 @@
   .featGrid { grid-template-columns: 1fr; }
   .ctaBanner { padding: 48px 24px; flex-direction: column; align-items: flex-end; }
 }
+
+.heroSpecs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; position: relative; z-index: 2; }
+.heroSpec { font-family: 'Tajawal', sans-serif; font-size: 13px; font-weight: 500; color: #FFFFFF; border: 1px solid rgba(200,150,62,0.6); background: rgba(200,150,62,0.12); padding: 6px 14px; }

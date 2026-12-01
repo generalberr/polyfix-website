@@ -58,16 +58,21 @@ export default function Home() {
       <section className={styles.hero}>
         <div className={styles.heroBg} />
         <div className={styles.heroGradient} />
-        <div className={styles.heroTag}>Industrial Machinery &amp; Chemical Products</div>
+        <div className={styles.heroTag}>The PolyFix Flagship</div>
         <h1 className={styles.heroH1}>
-          Industrial Engineering<br />Powered by <span>POLYFIX.</span>
+          General Purpose<br />Polyester <span>Putty.</span>
         </h1>
         <p className={styles.heroSub}>
-          From custom-built industrial machinery to professional-grade polyester putty, resin, and gasket sealants — PolyFix is your single source for industrial manufacturing and chemical products across the Middle East.
+          Professional-grade polyester putty for steel, metal, wood and construction repair. Strong adhesion, clean sanding and a fast cure — trusted by bodyshops, fabricators and builders across the Middle East.
         </p>
+        <div className={styles.heroSpecs}>
+          <span className={styles.heroSpec}>Beige / Gray</span>
+          <span className={styles.heroSpec}>Hardener Included</span>
+          <span className={styles.heroSpec}>30–36 Month Shelf Life</span>
+        </div>
         <div className={styles.heroCtas}>
-          <Link href="/services" className={styles.btnPrimary}>Explore Our Services</Link>
-          <Link href="/contact" className={styles.btnOutline}>Get a Quote</Link>
+          <Link href="/putty" className={styles.btnPrimary}>Discover the Putty</Link>
+          <Link href="/contact" className={styles.btnOutline}>Order / Get a Quote</Link>
         </div>
       </section>
 
@@ -88,15 +93,15 @@ export default function Home() {
       <section className={styles.about}>
         <div ref={about1.ref} className={`${styles.fadeUp} ${about1.visible ? styles.visible : ''}`}>
           <div className={styles.sectionTag}>Who We Are</div>
-          <h2>Built at industrial scale.</h2>
-          <p>PolyFix is a leading and experienced producer of industrial and technological machinery — and a trusted manufacturer of professional polyester putty.</p>
-          <p>From custom-engineered mixing lines and packaging systems to high-performance repair products, we deliver both the equipment and the materials that keep production moving.</p>
+          <h2>Putty first. Built at industrial scale.</h2>
+          <p>PolyFix is best known for its general purpose polyester putty — a dependable filler used daily on steel, metal, wood and construction surfaces.</p>
+          <p>Behind it sits a full manufacturing operation: industrial resin, gasket sealants and the machinery that produces them. Two branches — Riyadh, KSA and Mount Lebanon — serve customers across the region.</p>
         </div>
         <div ref={about2.ref} className={`${styles.fadeUp} ${about2.visible ? styles.visible : ''} ${styles.pillars}`}>
           {[
-            { num: '01', title: 'Machinery', desc: 'Industrial & technological systems engineered to spec' },
-            { num: '02', title: 'Materials', desc: 'Professional polyester putty for multi-surface repair' },
-            { num: '03', title: 'Custom', desc: 'Tailored formulations & line configurations' },
+            { num: '01', title: 'Polyester Putty', desc: 'Our flagship — general purpose filler for multi-surface repair' },
+            { num: '02', title: 'Resin & Sealants', desc: 'Industrial resin and PolyFix gasket sealants, retail and wholesale' },
+            { num: '03', title: 'Machinery', desc: 'Industrial production machines engineered to spec' },
           ].map(p => (
             <div key={p.num} className={styles.pillar}>
               <span className={styles.pillarNum}>{p.num}</span>
@@ -112,22 +117,21 @@ export default function Home() {
       {/* CAPABILITIES */}
       <section className={styles.capabilities} id="services">
         <div ref={cap.ref} className={`${styles.fadeUp} ${cap.visible ? styles.visible : ''}`}>
-          <div className={styles.sectionTag}>What We Build</div>
-          <h2>Engineering across the line.</h2>
-          <p className={styles.capSub}>Four core capabilities, one integrated production partner.</p>
+          <div className={styles.sectionTag}>Also From PolyFix</div>
+          <h2>More from the line.</h2>
+          <p className={styles.capSub}>Beyond our putty, PolyFix supplies resin, sealants and industrial machinery.</p>
         </div>
         <div className={styles.capGrid}>
           {[
-            { num: '01', title: 'Industrial Machinery', desc: 'We design and manufacture heavy-duty commercial machines built for serious production environments — custom engineered to your exact specifications and built to perform at scale.', img: '/hero.jpg', href: '/machinery' },
-            { num: '02', title: 'General Purpose Polyester Putty', desc: 'Our flagship product — a professional-grade polyester putty for steel, metal, wood, and construction surfaces. Trusted by bodyshops, fabricators, and builders across the Middle East.', img: '/putty-hero.png', href: '/putty' },
-            { num: '03', title: 'Industrial Resin', desc: 'Polyester, epoxy, vinyl ester, and gel coat — supplied by the kilogram, drum, or ton. Wholesale and retail for factories, workshops, and builders across the region.', img: '/resin-hero.png', href: '/resin' },
-            { num: '04', title: 'Gasket Sealant', desc: 'Four professional-grade sealant types under the PolyFix brand — RTV silicone, anaerobic, form-in-place, and thread sealant. Available retail and wholesale.', img: '/gasket-hero.png', href: '/gasket' },
+            { num: '01', title: 'Industrial Resin', desc: 'Polyester, epoxy, vinyl ester, and gel coat — supplied by the kilogram, drum, or ton. Wholesale and retail for factories, workshops, and builders across the region.', img: '/resin-hero.png', href: '/resin' },
+            { num: '02', title: 'Gasket Sealant', desc: 'Four professional-grade sealant types under the PolyFix brand — RTV silicone, anaerobic, form-in-place, and thread sealant. Available retail and wholesale.', img: '/gasket-hero.png', href: '/gasket' },
+            { num: '03', title: 'Industrial Machinery', desc: 'Heavy-duty production machines for mixing, filling, conveying and more — custom engineered to your specifications and built to perform.', img: '/hero.jpg', href: '/machinery' },
           ].map(c => {
             const cardContent = (
               <>
                 <img src={c.img} alt={c.title} className={styles.capImg} />
                 <div className={styles.capBody}>
-                  <div className={styles.capNum}>{c.num} — CAPABILITY</div>
+                  <div className={styles.capNum}>{c.num} — PRODUCT LINE</div>
                   <div className={styles.capTitle}>{c.title}</div>
                   <div className={styles.capDesc}>{c.desc}</div>
                   {c.href && <div className={styles.capCta}>Learn More →</div>}
@@ -164,15 +168,15 @@ export default function Home() {
       {/* FEATURES */}
       <section className={styles.features}>
         <div ref={feat.ref} className={`${styles.fadeUp} ${feat.visible ? styles.visible : ''}`}>
-          <div className={styles.sectionTag}>Core Advantages</div>
+          <div className={styles.sectionTag}>Why PolyFix Putty</div>
           <h2>Built for Professionals</h2>
         </div>
         <div className={styles.featGrid}>
           {[
-            { num: '01', title: 'Extreme Adhesion', desc: 'Bonds powerfully to steel. No primer required for standard applications.' },
+            { num: '01', title: 'Extreme Adhesion', desc: 'Bonds powerfully to steel, metal and wood. No primer required for standard applications.' },
             { num: '02', title: 'Easy Application', desc: 'Smooth spreadable consistency. High coverage ratio — each kg goes further.' },
             { num: '03', title: 'Perfect Sanding', desc: 'Sands cleanly without clogging paper. Flawless surface for primer and topcoat.' },
-            { num: '04', title: 'Neutral Base', desc: 'No pigmentation — accepts any topcoat colour with zero bleed-through.' },
+            { num: '04', title: 'Beige / Gray Finish', desc: 'Neutral tone that accepts any topcoat colour with zero bleed-through.' },
             { num: '05', title: 'Pro-Grade Formula', desc: 'Engineered for production bodyshops, metal fabricators, and construction pros.' },
             { num: '06', title: 'Fast Cure', desc: 'Controlled working time with fast hardening — keeps your workflow moving.' },
           ].map(f => (
