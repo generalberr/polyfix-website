@@ -56,6 +56,8 @@ export default function Home() {
 
       {/* HERO */}
       <section className={styles.hero}>
+        <div className={styles.heroBg} />
+        <div className={styles.heroGradient} />
         <div className={styles.heroText}>
         <div className={styles.heroTag}>The PolyFix Flagship</div>
         <h1 className={styles.heroH1}>
@@ -73,9 +75,6 @@ export default function Home() {
           <Link href="/putty" className={styles.btnPrimary}>Discover the Putty</Link>
           <Link href="/contact" className={styles.btnOutline}>Order / Get a Quote</Link>
         </div>
-        </div>
-        <div className={styles.heroMedia}>
-          <img src="/putty-hero.png" alt="PolyFix general purpose polyester putty" />
         </div>
       </section>
 
