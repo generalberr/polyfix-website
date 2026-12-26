@@ -184,7 +184,7 @@ export default function ContactPage() {
         <div className={styles.locationGrid}>
           <div className={styles.mapWrap}>
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.6!2d46.6800!3d24.6800!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQwJzQ4LjAiTiA0NsKwNDAnNDguMCJF!5e0!3m2!1sen!2ssa!4v1620000000000!5m2!1sen!2ssa"
+              src="https://www.google.com/maps?q=24.5177435,46.9028396&z=16&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               title="PolyFix Location"
@@ -198,7 +198,7 @@ export default function ContactPage() {
                 <div className={styles.locationValue}>Building 4559, Al Rafiah Street<br />Al Misfat District, Riyadh 14528</div>
                 <a href="tel:+966534944752" className={styles.locationValue}>+966 53 494 4752</a><br />
                 <a href="https://wa.me/966534944752" className={styles.locationValue} target="_blank" rel="noopener noreferrer">WhatsApp: +966 53 494 4752</a><br />
-                <a href="https://maps.app.goo.gl/f9gh1YD8fTQtaEFw6" className={styles.locationValue} target="_blank" rel="noopener noreferrer">Get Directions →</a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=24.5177435,46.9028396" className={styles.locationValue} target="_blank" rel="noopener noreferrer">Get Directions →</a>
               </div>
             </div>
             <div className={styles.locationItem}>

@@ -15,7 +15,7 @@ export default function Footer({ lang = 'en' }: { lang?: 'en' | 'ar' }) {
             <span className={styles.logoText}>POLYFIX</span>
           </Link>
           <p>{isAr
-            ? 'مصنّع للآلات الصناعية ومعجون البوليستر الاحترافي. مبنى 4559، شارع الرفيعة، حي المسفلة، الرياض 14528، المملكة العربية السعودية.'
+            ? 'مصنّع للآلات الصناعية ومعجون البوليستر الاحترافي. مبنى 4559، شارع الرفيعة، حي المصفاة، الرياض 14528، المملكة العربية السعودية.'
             : 'Manufacturer of industrial machinery and professional polyester putty. Two branches: Riyadh, Saudi Arabia & Mount Lebanon, Lebanon.'
           }</p>
         </div>
@@ -50,7 +50,7 @@ export default function Footer({ lang = 'en' }: { lang?: 'en' | 'ar' }) {
             <span>Building 4559, Al Rafiah St., Riyadh 14528</span>
             <a href="tel:+966534944752">+966 53 494 4752</a>
             <a href="https://wa.me/966534944752" target="_blank" rel="noopener noreferrer">WhatsApp: +966 53 494 4752</a>
-            <a href="https://maps.app.goo.gl/f9gh1YD8fTQtaEFw6" target="_blank" rel="noopener noreferrer">Get Directions →</a>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=24.5177435,46.9028396" target="_blank" rel="noopener noreferrer">Get Directions →</a>
           </div>
           <div className={styles.contactItem}>
             <span className={styles.contactLabel}>Lebanon Branch</span>

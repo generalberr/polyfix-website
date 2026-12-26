@@ -63,9 +63,9 @@ export default function ArAboutPage() {
           <div className={styles.branchCard}>
             <div className={styles.branchNum}>01</div>
             <div className={styles.branchTitle}>المملكة العربية السعودية</div>
-            <div className={styles.branchDesc}>مبنى 4559، شارع الرفيعة، حي المسفلة، الرياض 14528</div>
+            <div className={styles.branchDesc}>مبنى 4559، شارع الرفيعة، حي المصفاة، الرياض 14528</div>
             <a href="tel:+966534944752" className={styles.branchContact}>+966 53 494 4752</a>
-            <a href="https://maps.app.goo.gl/f9gh1YD8fTQtaEFw6" target="_blank" rel="noopener noreferrer" className={styles.branchLink}>الاتجاهات ←</a>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=24.5177435,46.9028396" target="_blank" rel="noopener noreferrer" className={styles.branchLink}>الاتجاهات ←</a>
           </div>
           <div className={styles.branchCard}>
             <div className={styles.branchNum}>02</div>

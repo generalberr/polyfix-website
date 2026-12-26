@@ -43,7 +43,7 @@ export default function ArContactPage() {
 
           <div className={styles.branchBlock}>
             <div className={styles.branchTitle}>المملكة العربية السعودية</div>
-            <div className={styles.branchItem}>مبنى 4559، شارع الرفيعة، حي المسفلة، الرياض 14528</div>
+            <div className={styles.branchItem}>مبنى 4559، شارع الرفيعة، حي المصفاة، الرياض 14528</div>
             <div className={styles.branchItem}><a href="tel:+966534944752">+966 53 494 4752</a></div>
             <div className={styles.branchItem}><a href="https://wa.me/966534944752" target="_blank" rel="noopener noreferrer">واتساب: +966 53 494 4752</a></div>
           </div>
